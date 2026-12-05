@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f8f6" />
+    <title>Campus Care | Health portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Campus Care home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span><span class="brand-name">CAMPUS CARE</span><strong>Health portal</strong></span>
+      </a>
+      <div class="topbar-right">
+        <span class="secure-note"><span class="pulse-dot"></span> Campus health services</span>
+        <button id="header-logout" class="button button-outline hidden" type="button" data-logout>Log out</button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <div id="notification-banner" class="notification" role="status" aria-live="polite"></div>
+      <section id="auth-view" class="auth-view">
+        <div class="welcome">
+          <div class="welcome-copy">
+            <p class="eyebrow">Smart Campus Health Care</p>
+            <h1>Care that fits<br />your <span>campus life.</span></h1>
+            <p class="welcome-description">Appointments, clinical care, and prescriptions in one simple place.</p>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">PORTAL ACCESS</p><h2>Choose your sign-in</h2></div>
+        </div>
+        <div class="role-grid">
+          <article class="role-card student-card">
+            <div class="role-heading"><span class="role-icon student-icon" aria-hidden="true">S</span><div><p class="eyebrow">STUDENT PORTAL</p><h3>Student sign in</h3></div></div>
+            <form class="auth-form" data-login-role="student">
+              <label class="field"><span>Student number</span><input name="username" autocomplete="username" placeholder="Enter your student number" required /></label>
+              <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+              <button class="button button-primary full-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="register-details">
+              <summary>New student? Create an account</summary>
+              <form class="auth-form register-form" data-register-role="student">
+                <label class="field"><span>Student number</span><input name="username" autocomplete="username" required /></label>
+                <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+                <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+                <label class="field"><span>Department</span><input name="department" required /></label>
+                <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                <button class="button button-soft full-button" type="submit">Create student account</button>
+              </form>
+            </details>
+          </article>
+
+          <article class="role-card">
+            <div class="role-heading"><span class="role-icon reception-icon" aria-hidden="true">R</span><div><p class="eyebrow">FRONT DESK</p><h3>Receptionist sign in</h3></div></div>
+            <form class="auth-form" data-login-role="receptionist">
+              <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" placeholder="you@campus.edu" required /></label>
+              <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+              <button class="button button-primary full-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="register-details staff-registration">
+              <summary>Set up local receptionist access</summary>
+              <form class="auth-form register-form" data-register-role="receptionist">
+                <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+                <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" required /></label>
+                <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                <button class="button button-soft full-button" type="submit">Create local account</button>
+              </form>
+            </details>
+          </article>
+
+          <article class="role-card">
+            <div class="role-heading"><span class="role-icon doctor-icon" aria-hidden="true">D</span><div><p class="eyebrow">CLINICAL TEAM</p><h3>Doctor sign in</h3></div></div>
+            <form class="auth-form" data-login-role="doctor">
+              <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" placeholder="you@campus.edu" required /></label>
+              <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+              <button class="button button-primary full-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="register-details staff-registration">
+              <summary>Set up local doctor access</summary>
+              <form class="auth-form register-form" data-register-role="doctor">
+                <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+                <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" required /></label>
+                <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                <button class="button button-soft full-button" type="submit">Create local account</button>
+              </form>
+            </details>
+          </article>
+
+          <article class="role-card">
+            <div class="role-heading"><span class="role-icon pharmacy-icon" aria-hidden="true">P</span><div><p class="eyebrow">DISPENSARY</p><h3>Pharmacist sign in</h3></div></div>
+            <form class="auth-form" data-login-role="pharmacist">
+              <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" placeholder="you@campus.edu" required /></label>
+              <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required /></label>
+              <button class="button button-primary full-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <details class="register-details staff-registration">
+              <summary>Set up local pharmacist access</summary>
+              <form class="auth-form register-form" data-register-role="pharmacist">
+                <label class="field"><span>Full name</span><input name="name" autocomplete="name" required /></label>
+                <label class="field"><span>Work email</span><input name="username" type="email" autocomplete="username" required /></label>
+                <label class="field"><span>Password (at least 8 characters)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+                <button class="button button-soft full-button" type="submit">Create local account</button>
+              </form>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="student-dashboard" class="dashboard hidden" aria-label="Student portal">
+        <div class="dashboard-heading">
+          <div><p class="eyebrow">STUDENT PORTAL</p><h1 id="student-welcome">Welcome</h1><p class="subheading">Manage your visits and prescriptions.</p></div>
+          <span class="role-chip student-chip">Student</span>
+        </div>
+        <div class="dashboard-columns">
+          <article class="panel-card">
+            <div class="card-heading"><div><p class="eyebrow">PLAN YOUR VISIT</p><h2>Book an appointment</h2></div><span class="heading-number">01</span></div>
+            <form id="student-appointment-form" class="form-stack">
+              <label class="field"><span>Department</span><input name="department" placeholder="e.g. General Medicine" required /></label>
+              <label class="field"><span>Doctor's work email</span><input name="doctorEmail" type="email" placeholder="doctor@campus.edu" required /></label>
+              <div class="field-pair">
+                <label class="field"><span>Date</span><input name="date" type="date" required /></label>
+                <label class="field"><span>Time</span><input name="time" type="time" required /></label>
+              </div>
+              <label class="field"><span>Reason for visit</span><input name="concern" placeholder="Briefly describe your concern" required /></label>
+              <label class="field"><span>Additional notes <small>(optional)</small></span><textarea name="notes" rows="3" placeholder="Anything else your care team should know?"></textarea></label>
+              <button class="button button-primary" type="submit">Request appointment <span aria-hidden="true">→</span></button>
+            </form>
+          </article>
+          <div class="dashboard-stack">
+            <article class="panel-card">
+              <div class="card-heading"><div><p class="eyebrow">YOUR VISITS</p><h2>Appointments</h2></div></div>
+              <div id="student-appointments" class="items-list"></div>
+            </article>
+            <article class="panel-card">
+              <div class="card-heading"><div><p class="eyebrow">YOUR TREATMENT</p><h2>Prescriptions</h2></div></div>
+              <div id="student-prescriptions" class="items-list"></div>
+            </article>
+            <article class="panel-card">
+              <div class="card-heading"><div><p class="eyebrow">YOUR CARE</p><h2>Lab test requests</h2></div></div>
+              <div id="student-labs" class="items-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="receptionist-dashboard" class="dashboard hidden" aria-label="Receptionist portal">
+        <div class="dashboard-heading"><div><p class="eyebrow">FRONT DESK</p><h1>Appointment desk</h1><p class="subheading">Confirm visit requests and maintain student details.</p></div><span class="role-chip reception-chip">Receptionist</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>All appointments</span><strong id="reception-total">0</strong></article>
+          <article class="stat-card"><span>Awaiting confirmation</span><strong id="reception-pending">0</strong></article>
+          <article class="stat-card"><span>Confirmed</span><strong id="reception-confirmed">0</strong></article>
+        </div>
+        <div class="dashboard-columns">
+          <article class="panel-card"><div class="card-heading"><div><p class="eyebrow">VISIT REQUESTS</p><h2>Appointment queue</h2></div></div><div id="receptionist-appointments" class="items-list"></div></article>
+          <article class="panel-card">
+            <div class="card-heading"><div><p class="eyebrow">PATIENT PROFILE</p><h2>Update student details</h2></div></div>
+            <form id="patient-detail-form" class="form-stack">
+              <label class="field"><span>Student number</span><input name="studentNumber" required /></label>
+              <label class="field"><span>Phone number</span><input name="phone" type="tel" /></label>
+              <label class="field"><span>Emergency contact</span><input name="emergencyContact" /></label>
+              <label class="field"><span>Department</span><input name="department" /></label>
+              <button class="button button-primary" type="submit">Save student details</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section id="doctor-dashboard" class="dashboard hidden" aria-label="Doctor portal">
+        <div class="dashboard-heading"><div><p class="eyebrow">CLINICAL TEAM</p><h1 id="doctor-welcome">Your patient list</h1><p class="subheading">Only confirmed visits assigned to your work email are shown.</p></div><span class="role-chip doctor-chip">Doctor</span></div>
+        <div id="doctor-appointments" class="items-list doctor-list"></div>
+      </section>
+
+      <section id="pharmacist-dashboard" class="dashboard hidden" aria-label="Pharmacist portal">
+        <div class="dashboard-heading"><div><p class="eyebrow">DISPENSARY</p><h1 id="pharmacist-welcome">Medication services</h1><p class="subheading">Keep stock accurate and safely dispense prescribed medication.</p></div><span class="role-chip pharmacy-chip">Pharmacist</span></div>
+        <div class="dashboard-columns">
+          <div class="dashboard-stack">
+            <article class="panel-card">
+              <div class="card-heading"><div><p class="eyebrow">STOCK CONTROL</p><h2>Medication inventory</h2></div></div>
+              <form id="inventory-form" class="inventory-add-form">
+                <label class="field"><span>Medication name</span><input name="name" required /></label>
+                <div class="field-pair"><label class="field"><span>Strength / form</span><input name="strength" placeholder="e.g. 250 mg" required /></label><label class="field"><span>Quantity</span><input name="quantity" type="number" min="0" step="1" required /></label></div>
+                <button class="button button-primary" type="submit">Add to inventory</button>
+              </form>
+              <div id="pharmacist-inventory" class="items-list"></div>
+            </article>
+          </div>
+          <article class="panel-card"><div class="card-heading"><div><p class="eyebrow">READY TO FILL</p><h2>Dispensing queue</h2></div></div><div id="pharmacist-prescriptions" class="items-list"></div></article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Campus Care <span aria-hidden="true">·</span> Health services</span></footer>
+  </body>
+</html>
